@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Structured Pattern Expansion with Diffusion Models</title>
+		<link rel="stylesheet" href="css/normalize.css" />
+		<link rel="stylesheet" href="css/projects_style.css" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	</head>
+	<body class="h-entry">
+		<h1 class="p-name"><a class="u-url" href="pop.html">Structured Pattern Expansion with Diffusion Models</a></h1>
+
+		<div class="s-venue">
+			Smart Tools and Applications in Graphics '<time class="dt-published" datetime="2024-12-01 12:00:00">25</time>
+		</div>
+
+		<div class="s-authorlist">
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="https://marzia-riso.github.io">Marzia Riso</a>
+				<ul>
+					<li><a class="p-org h-card" href="https://www.uniroma1.it/en">Sapienza University of Rome</a></li>
+				</ul>
+			</div>
+            <div class="p-author h-card">
+				<a class="p-name u-url" href="https://gvecchio.com/">Giuseppe Vecchio</a>
+				<ul>
+					<li><a class="p-org h-card" href="https://gvecchio.com/">Independent Researcher</a></li>
+				</ul>
+			</div>
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="https://xelatihy.github.io/">Fabio Pellacini</a>
+				<ul>
+					<li><a class="p-org h-card" href="https://www.uniroma1.it/en">University of Modena and Reggio Emilia</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<main>
+			<figure>
+				<img alt="Teaser image" src="assets/pex/teaser.png"/>
+				<figcaption>
+                    We present a diffusion-based model for structured pattern expansion. Our approach enables the generation of largescale, high-quality tileable patterns by extending a user-drawn input, shown within the black boxes, to an arbitrarily sized canvas. Our
+                    method extends the input pattern while faithfully following the user input and producing coherently structured and yet non-repetitive images.</figcaption>
+			</figure>
+
+			<ul class="s-download-links">
+				<li><a href="assets/pex/paper.pdf">Paper</a></li>
+                <li><a href="assets/pex/supplementary.pdf">Supplementary</a></li>
+			</ul>
+
+			<section>
+				<h2>Abstract</h2>
+				<p class="p-summary s-content">
+                    Recent advances in diffusion models have significantly improved the synthesis of materials, textures, and 3D shapes. By conditioning these models via text or images, users can guide the generation, reducing the time required to create digital assets. In this paper, we address the synthesis of structured, stationary patterns, where diffusion models are generally less reliable and, more importantly, less controllable.
+                    Our approach leverages the generative capabilities of diffusion models specifically adapted for the pattern domain. It enables users to exercise direct control over the synthesis by expanding a partially hand-drawn pattern into a larger design while preserving the structure and details of the input. To enhance pattern quality, we fine-tune an image-pretrained diffusion model on structured patterns using Low-Rank Adaptation (LoRA), apply a noise rolling technique to ensure tileability, and utilize a patch-based approach to facilitate the generation of large-scale assets.          
+                    We demonstrate the effectiveness of our method through a comprehensive set of experiments, showing that it outperforms existing models in generating diverse, consistent patterns that respond directly to user input.</p>
+			</section>
+
+            <section>
+                <h2>Architecture</h2>
+                <p class="p-summary s-content">
+                    Starting from a hand-drawn input, we extend it to an arbitrarily large canvas, introducing variations while preserving structure
+                    and appearance. The pattern is centered and expanded outward in an “outpainting”-like process. To achieve this, we fine-tune a pre-trained LDM for image generation
+                    by training a Low-Rank Adaptation (LoRA) on a dataset of procedurally generated patterns. To further enhance fidelity, we
+                    integrate an IP-Adapter for image-based conditioning.
+                    This ensures that the extended design remains visually consistent with the original input, which is loosely replicated to serve as a
+                    guidance image. We additionally use text prompts to constrain the generation to the structural regularity and solid-color look characteristic
+                    of our target domain. To enable seamless extension of patterns to arbitrarily large sizes, we adopt a latent replication strategy,
+                    which introduces controlled variations while preserving structural integrity. We also apply the Noise Rolling technique, to
+                    achieve tileable pattern generation. Specifically, latent replication occurs after N iterations, while noise rolling and unrolling are applied
+                    before and after each diffusion step, respectively.
+                 </p>
+                <figure>
+                    <img alt="Architecture" src="assets/pex/architecture.png"/>
+                </figure>
+            </section>
+
+            <section>
+                <h2>Results</h2>
+                <figure>
+                    <img alt="Results" src="assets/pex/results.png"/>
+                    <figcaption>
+                        Our diffusion-based pattern expansion method enables the generation of large-scale, high-quality, and tileable patterns from a
+                        small user-drawn input, reported in the black boxes. By being fine-tuned on domain-specific data, it adapts to different structured arrangements
+                        of solid-colored shapes, consistently extending the input design features to a larger-scale result.                </figcaption>
+                </figure>
+            </section>
+
+			<footer>&nbsp;</footer>
+		</main>
+
+		<!-- MathJax configuration -->
+		<script>
+		MathJax = {
+			tex: {
+				inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+				processEscapes: true
+			}
+		};
+		</script>
+		<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+		<script type="text/javascript" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+	</body>
+</html>
