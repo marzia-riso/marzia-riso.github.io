@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>SemSketch: A Graph-Based Pipeline for the Semantic Analysis of Concept Sketches</title>
+		<link rel="stylesheet" href="css/normalize.css" />
+		<link rel="stylesheet" href="css/projects_style.css" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	</head>
+	<body class="h-entry">
+		<h1 class="p-name"><a class="u-url" href="semsketch.html"><a>SemSketch: A Graph-Based Pipeline for the Semantic Analysis of Concept Sketches</h1>
+
+		<div class="s-venue">
+			Smart Tools and Applications in Graphics (STAG) '<time class="dt-published" datetime="2026-11-01 12:00:00">26</time>
+		</div>
+
+		<div class="s-authorlist">
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="">Gilda Manfredi</a>
+				<ul>
+					<li><a class="p-org h-card" href="">University of Basilicata</a></li>
+				</ul>
+			</div>
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="https://marzia-riso.github.io">Marzia Riso</a>
+				<ul>
+					<li><a class="p-org h-card" href="">Inria Université Côte d'Azur</a></li>
+				</ul>
+			</div>
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="">Daniel Ritchie</a>
+				<ul>
+					<li><a class="p-org h-card" href="">Brown University</a></li>
+				</ul>
+			</div>
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="">Adrien Bousseau</a>
+				<ul>
+					<li><a class="p-org h-card" href="">Inria Université Côte d'Azur</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<main>
+			<figure>
+				<img alt="Teaser image" src="assets/semsketch/teaser.png"/>
+				<figcaption>
+                    Given a sketch (a), the proposed semantic analysis pipeline converts it to a graph (b), where strokes as represented as nodes and
+                    temporal and intersection constraints are encoded as edges. The graph is processed by a Semantic Module (c), which predicts the Line Type
+                    and CAD Operation label for each stroke. Then, the graph is enriched with Semantic Edges, connecting nodes labeled with the same CAD
+                    Operation (d). Finally, the enriched graph is provided to the Instance Module, which groups strokes into CAD operation instances (e).
+                </figcaption>
+			</figure>
+
+			<!-- <ul class="s-download-links">
+				<li><a href="assets/implicitdrag/paper.pdf">Paper</a></li>
+			</ul> -->
+
+			<section>
+				<h2>Abstract</h2>
+				<p class="p-summary s-content">
+					Concept sketches represent an effective way to convey information about the shape and construction of a 3D object. While
+these perspective sketches encode information regarding the shape components and the construction process, recovering and
+interpreting such information remains a challenging task. In this paper, we propose a pipeline to extract semantic information
+from design sketches. We model sketches as a graph, where nodes correspond to pen strokes and the edges represent the tem-
+poral order and stroke intersections. We analyze graphs through a Graph Neural Network-based pipeline, where the Semantic
+Module performs a classification task to label each stroke and the Instance Module groups stroke into CAD operation instances
+through a link-prediction task. We trained and evaluated our pipeline on a dataset made up of clean sketches extracted from
+CAD sequences and noisy synthetic ones. We also tested our pipeline on real hand-draws sketches, acquired through a custom
+drawing interface. Our results demonstrate the effectiveness of the proposed method for semantic labeling and instance seg-
+mentation, providing a promising foundation for more complex tasks such as sketch understanding and automatic translation
+to CAD sequences.</p>
+			</section>
+
+			<section>
+				<h2>Results</h2>
+				<figure>
+					<img alt="Results" src="assets/semsketch/results1.png"/>
+					<figcaption>
+                        Visual results for Line Type classification on the Lifted dataset. 
+					</figcaption>
+				</figure>
+
+				<figure>
+					<img alt="Results" src="assets/semsketch/results2.png"/>
+					<figcaption>
+                        Visual results for CAD operation instancing on the Lifted dataset, showing all discovered CAD Operations and their instances. 
+					</figcaption>
+				</figure>
+
+			</section>
+
+			<!-- <section>
+				<h2>Citation</h2>
+				<p class="s-citation">@InProceedings{KRMCRB26,
+author       = "Kriel, Henro and Riso, Marzia and Muharram, Aamen and Chaudhuri, Siddhartha and Ritchie, Daniel and Bousseau, Adrien",
+title        = "ImplicitDrag: Drag-Based Editing of Differentiable Implicits",
+booktitle    = "Pacific Graphics Conference Papers",
+year         = "2026",
+}</p>
+			</section> -->
+
+			<footer>&nbsp;</footer>
+		</main>
+
+		<!-- MathJax configuration -->
+		<script>
+		MathJax = {
+			tex: {
+				inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+				processEscapes: true
+			}
+		};
+		</script>
+		<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+		<script type="text/javascript" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+	</body>
+</html>

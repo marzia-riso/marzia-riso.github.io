@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<meta charset="utf-8" />
+		<title>Differentiable Stock Constraints for Continuous Optimization of Frame Structures by Reuse</title>
+		<link rel="stylesheet" href="css/normalize.css" />
+		<link rel="stylesheet" href="css/projects_style.css" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Open+Sans" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+	</head>
+	<body class="h-entry">
+		<h1 class="p-name"><a class="u-url" href="diffstock.html"><a>Differentiable Stock Constraints<br>for Continuous Optimization of Frame Structures by Reuse</h1>
+
+		<div class="s-venue">
+			ACM Symposium on Computational Fabrication (SCF) '<time class="dt-published" datetime="2026-11-01 12:00:00">26</time>
+		</div>
+
+		<div class="s-authorlist">
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="">Zhouyuan Chen</a>
+				<ul>
+					<li><a class="p-org h-card" href="">Inria Université Côte d'Azur</a></li>
+				</ul>
+			</div>
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="https://marzia-riso.github.io">Marzia Riso</a>
+				<ul>
+					<li><a class="p-org h-card" href="https://www.uniroma1.it/en">Inria Université Côte d'Azur</a></li>
+				</ul>
+			</div>
+            <div class="p-author h-card">
+				<a class="p-name u-url" href="">Berend Baas</a>
+				<ul>
+					<li><a class="p-org h-card" href="">Inria Université Côte d'Azur</a></li>
+			</div>
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="">Adriana Schulz</a>
+				<ul>
+					<li><a class="p-org h-card" href="">Brown University</a></li>
+				</ul>
+			</div>
+			<div class="p-author h-card">
+				<a class="p-name u-url" href="">Adrien Bousseau</a>
+				<ul>
+					<li><a class="p-org h-card" href="">Inria Université Côte d'Azur</a></li>
+				</ul>
+			</div>
+		</div>
+
+		<main>
+			<figure>
+				<img alt="Teaser image" src="assets/diffstock/diffstock_teaser.png"/>
+				<figcaption>
+					Starting from the prescribed boundary conditions (a) and a stock of beams to be reused (b), our differentiable optimization continuously selects and place beams to form a load-bearing frame structure (c), while maintaining symmetry along the vertical axis. The optimized structure (d) respects the stock constraints.
+				</figcaption>
+			</figure>
+
+			<ul class="s-download-links">
+				<li><a href="assets/blades/blades_paper.pdf">Paper</a></li> <li><a href="https://youtu.be/VuKeGWdAa_E?si=IbsCnYykW27SQaL_">Video</a></li>
+			</ul>
+
+			<section>
+				<h2>Abstract</h2>
+				<p class="p-summary s-content">
+					The growing awareness of resource limitations has driven increasing interest in reusing existing materials for structural design. Existing methods formulate reuse as an assignment problem, incorporating the discrete constraints on the dimension and availability ofreclaimed materials into complex combinatorial problems, which are often computationally expensive and restricted to predefined structural layouts. We present a continuous gradient-based formulation for the design of frame structures from a stock of decommissioned beams. Building on differentiable density-based solvers, our method enables end-to-end optimization of beams rotation, translation and length, without requiring a specific layout. By expressing the discrete beam types and stock availability as differentiable objective terms, our system converges to solutions that respect the stock constraints while discovering alternative layouts with structural properties comparable to those produced by previous approaches. We also demonstrate the flexibility of our continuous formulation by incorporating additional objective terms, such as image-based guidance for structural design, and by extending it to support other structural elements, like curved arcs.
+				</p>
+			</section>
+
+			<section>
+				<h2>Results</h2>
+				<figure>
+					<img alt="Results" src="assets/diffstock/diffstock_results.png"/>
+					<figcaption>
+						Comparison with prior and baseline methods on four benchmark boundary conditions. From left to right: the density-based topology optimization, the MILP approaches [Fujita and Kanno 2018; Kanno 2016] (with their ground structure grids), and our method initialized with the Skeleton and Uniform strategies. For the latter, we report the mean and standard deviation of the computed metrics over 8 experimental runs, while showing the output from one representative run. While satisfying the stock constraints, our method achieves compliance comparable to the baselines, producing layouts that are not restricted to a predefined structure.
+					</figcaption>
+				</figure>
+
+			</section>
+
+			<section>
+				<h2>Video</h2>
+				<iframe width="560" height="315" src="https://www.youtube.com/embed/VuKeGWdAa_E?si=owHkmbwjarmoY8sH" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+			</section>
+
+			<section>
+				<h2>Citation</h2>
+				<p class="s-citation">@inproceedings{CRBSB2026,
+	title = {{Differentiable Stock Constraints for Continuous Optimization of Frame Structures by Reuse}},
+	author = {Chen, Zhouyuan and Riso, Marzia and Baas, Berend and Schulz, Adriana and Bousseau, Adrien},
+	booktitle = {{Proceedings of the ACM Symposium on Computational Fabrication}},
+	organization = {{ACM}},
+	year = {2026},
+	doi = {10.1145/3828611.3845645}
+}</p>
+			</section>
+
+			<footer>&nbsp;</footer>
+		</main>
+
+		<!-- MathJax configuration -->
+		<script>
+		MathJax = {
+			tex: {
+				inlineMath: [ ['$','$'], ["\\(","\\)"] ],
+				processEscapes: true
+			}
+		};
+		</script>
+		<script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+		<script type="text/javascript" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+	</body>
+</html>
